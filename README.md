@@ -1,70 +1,160 @@
-# Getting Started with Create React App
+# Fit Club
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple **React** single‑page app scaffolded with **Create React App (CRA)**. Use this repo as a starting point for a fitness/health landing site or dashboard.
 
-## Available Scripts
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## ✨ Features (starter)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* React app bootstrapped with Create React App
+* Plain CSS styling (no build step beyond CRA)
+* Ready for local development and static hosting (GitHub Pages, Netlify, Vercel)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🗂️ Project structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+Fit-Club/
+├─ public/                 # Static assets, index.html
+├─ src/                    # React source code (components, styles)
+├─ package.json            # Scripts & dependencies
+└─ README.md               # You are here
+```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Getting started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* **Node.js 18+** (recommended) and **npm**
+* Optional: **nvm** for managing Node versions
 
-### `npm run eject`
+### Install & run
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+# clone your repo
+git clone https://github.com/KonstantinosNikas/Fit-Club.git
+cd Fit-Club
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# install deps
+npm install
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# start dev server
+npm start
+# → http://localhost:3000
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Build for production
 
-## Learn More
+```bash
+npm run build
+# outputs optimized static files in ./build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Test (if tests are added)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm test
+```
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🧱 Environment variables (optional)
 
-### Analyzing the Bundle Size
+Use a `.env` file with variables prefixed by `REACT_APP_`, e.g.:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+REACT_APP_API_BASE=https://api.example.com
+```
 
-### Making a Progressive Web App
+Restart the dev server after changing `.env`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 🌐 Deploy
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### GitHub Pages (simple static hosting)
 
-### Deployment
+1. Add homepage in `package.json` (replace `<user>`):
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+   ```json
+   {
+     "homepage": "https://<user>.github.io/Fit-Club"
+   }
+   ```
+2. Install gh‑pages and add scripts:
 
-### `npm run build` fails to minify
+   ```bash
+   npm i -D gh-pages
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+   `package.json` scripts:
+
+   ```json
+   {
+     "predeploy": "npm run build",
+     "deploy": "gh-pages -d build"
+   }
+   ```
+3. Deploy:
+
+   ```bash
+   npm run deploy
+   ```
+
+### Netlify / Vercel
+
+* **Build command:** `npm run build`
+* **Publish directory:** `build`
+
+---
+
+## 🧩 Suggested folders & conventions
+
+* `src/components/` – reusable UI pieces
+* `src/pages/` – top‑level views (Home, About, Classes, Contact)
+* `src/assets/` – images, icons, fonts
+* `src/styles/` – global styles, variables
+* Use **functional components** & **hooks**; keep components small and focused
+
+---
+
+## 🧪 Manual checklist
+
+* [ ] Mobile layout works (≤ 375px)
+* [ ] Lighthouse score ≥ 90 (PWA optional)
+* [ ] Images optimized (`<img width/height>` or CSS aspect‑ratio)
+* [ ] No console errors/warnings
+
+---
+
+## 🛣️ Roadmap ideas
+
+* Navigation bar & responsive hero section
+* Sections: Services / Classes / Trainers / Pricing / Contact
+* Contact form with validation
+* Theme switch (light/dark)
+* Deploy to GitHub Pages with a custom domain
+
+---
+
+## 🤝 Contributing
+
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Commit: `git commit -m "feat: add trainers section"`
+3. Push & open a PR.
+
+---
+
+## 📜 License
+
+No license file is present. Consider adding **MIT** (`LICENSE`) if you want others to use your code.
+
+---
+
+## 📸 Screenshots (placeholders)
+
+Add screenshots under `docs/images/` and reference them here once available.
